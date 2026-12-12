@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perbandingan interior 360° · Somfy Indonesia</title>
+<meta name="theme-color" content="#20221e">
+<link rel="stylesheet" href="gaya.css">
+<link rel="stylesheet" href="cetak.css">
+<script defer src="data.js"></script>
+<script defer src="laporan.js"></script>
+<script defer src="cetak.js"></script>
+</head>
+<body>
+<div id="web">
+<header class="mast">
+ <div class="wrap bar">
+  <div class="brand"><img src="media/somfy-logo.svg" alt="Somfy"><span>Laporan visual</span></div>
+  <nav aria-label="Bagian laporan">
+   <a href="#banding" aria-current="page">Perbandingan</a>
+   <a href="#gerak">Uji gerak</a>
+   <a href="#ringkasan">Ringkasan</a>
+  </nav>
+  <a class="btn gold" id="download" href="Laporan%20Visual%20Somfy.pdf" download="Laporan Visual Somfy.pdf"><i data-icon="download"></i>Unduh PDF</a>
+ </div>
+</header>
+<main class="wrap">
+<section id="banding">
+ <div class="workspace">
+  <div class="lead">
+    <div><div class="eyebrow" id="kicker">TUR 360° · 01 / 05</div><h1 id="place">Ruang tamu</h1></div>
+    <div class="seg times" aria-label="Suasana" role="group">
+      <button data-time="0" aria-pressed="true"><i data-icon="sun"></i>Siang</button>
+      <button data-time="1"><i data-icon="sunset"></i>Sore</button>
+      <button data-time="2"><i data-icon="moon"></i>Malam</button>
+    </div>
+  </div>
+  <aside>
+    <div class="field">
+      <label for="base">Versi pembanding</label>
+      <div class="select"><select id="base"><option value="v5">Versi utama (v5)</option><option value="kayu">Interior kayu alami</option><option value="awal">Sebelum stabilisasi</option></select><i data-icon="chev"></i></div>
+    </div>
+    <div class="spaces">
+     <h2>Sudut pandang</h2>
+     <div id="views" role="group" aria-label="Sudut pandang"></div>
+    </div>
+    <div class="print-actions">
+      <button id="annotate" class="btn outline"><i data-icon="printer"></i>Cetak pilihan ini</button>
+    </div>
+  </aside>
+  <div id="photo">
+    <div id="compare" class="compare">
+      <div class="frame" style="--pct:44%">
+       <figure class="after"><img id="newPhoto" alt="Tampilan terbaru"><figcaption><b>B</b>Terbaru</figcaption></figure>
+       <figure class="before"><img id="oldPhoto" alt="Tampilan pembanding"><figcaption><b>A</b><span id="tag">Versi utama (v5)</span></figcaption></figure>
+       <div class="guide"><span><i data-icon="drag"></i></span></div>
+       <input id="slice" aria-label="Porsi tampilan versi pembanding" type="range" min="0" max="100" value="44" step="0.1">
+       <button type="button" class="round" aria-label="Perbesar tampilan" title="Perbesar tampilan" id="expand"><i data-icon="expand"></i></button>
+      </div>
+      <div class="tools">
+       <div class="switch" role="group" aria-label="Mode perbandingan">
+        <button id="wipe" aria-pressed="true"><i data-icon="wipe"></i>Geser</button>
+        <button id="pair" aria-pressed="false"><i data-icon="pair"></i>Berdampingan</button>
+       </div>
+       <span id="hint">Tarik garis untuk membandingkan</span>
+       <button id="reset" title="Atur ulang posisi garis" aria-label="Atur ulang posisi garis"><i data-icon="reset"></i></button>
+      </div>
+    </div>
+    <div class="observation"><div><h2 id="focus"></h2><p id="description"></p></div><div id="shade"></div></div>
+  </div>
+ </div>
+ <p role="status" class="sr" id="changed"></p>
+</section>
+<section id="gerak" hidden>
+ <div class="lead"><div><div class="eyebrow">UJI GERAK · RUANG MAKAN & DAPUR</div><h1>Pantulan saat kamera bergerak</h1></div><button id="enlarge" aria-pressed="false">Detail meja</button><a class="btn outline" href="media/uji-gerak.csv" download><i data-icon="download"></i>Data CSV</a></div>
+ <p class="intro">Amati kilau di permukaan meja saat kamera maju lalu mundur. Kedua rekaman memakai jalur yang sama pada sore hari dengan tirai terbuka 76%.</p>
+ <div class="double">
+  <figure><img id="past" alt="Pantulan sebelum stabilisasi"><figcaption><b>A</b>Sebelum stabilisasi</figcaption></figure>
+  <figure class="after"><img id="now" alt="Pantulan setelah stabilisasi"><figcaption><b>B</b>Terbaru</figcaption></figure>
+ </div>
+ <div class="transport">
+   <button class="btn dark" id="play"><i data-icon="play"></i>Putar</button>
+   <button class="key" id="back" title="Langkah sebelumnya" aria-label="Langkah sebelumnya"><i data-icon="prev"></i></button>
+   <button class="key" id="next" title="Langkah berikutnya" aria-label="Langkah berikutnya"><i data-icon="next"></i></button>
+   <input id="seek" type="range" min="1" max="60" value="1" aria-label="Langkah kamera">
+   <output id="counter" for="seek">01 / 60</output>
+   <select id="speed" aria-label="Kecepatan putar"><option value="0.125">⅛×</option><option selected value="0.25">¼×</option><option value="0.5">½×</option><option value="1">1×</option></select>
+ </div>
+ <div class="heading"><h2>Pembaruan pantulan</h2><span class="legend">Setiap garis berwarna menandai satu pembaruan</span></div>
+ <div id="tracks"></div>
+ <p class="note">Kami memeriksa posisi kamera pantulan pada setiap langkah simulasi. Nilai 60/60 berarti pantulan mengikuti seluruh 60 posisi kamera. Kecepatan putar hanya mengatur tayangan ulang. Uji ini tidak mengukur FPS perangkat.</p>
+</section>
+<section id="ringkasan" hidden>
+ <div class="lead"><div><div class="eyebrow">SOMFY INDONESIA · 12 DESEMBER 2026</div><h1>Ringkasan perubahan</h1></div><button id="printAll" class="btn outline"><i data-icon="printer"></i>Cetak laporan lengkap</button></div>
+ <div id="summary"></div>
+</section>
+</main>
+<footer class="wrap"><span>Somfy Indonesia <em> / </em> Visualisasi rumah 360°</span><span>12 Desember 2026</span></footer>
+<dialog id="printDialog">
+ <form method="dialog">
+  <div class="lead"><div><div class="eyebrow">LEMBAR PERBANDINGAN</div><h2 id="printName"></h2></div><button class="key" aria-label="Tutup"><i data-icon="close"></i></button></div>
+  <p id="printDesc"></p>
+  <label for="remarks">Catatan laporan <span>(opsional)</span></label>
+  <textarea id="remarks" rows="4" maxlength="320" placeholder="Tambahkan temuan atau rekomendasi untuk tampilan ini."></textarea>
+  <small>Catatan hanya dicantumkan pada hasil cetak pilihan ini.</small>
+  <button class="btn dark" type="button" id="printOne"><i data-icon="printer"></i>Cetak atau simpan PDF</button>
+ </form>
+</dialog>
+<noscript>Aktifkan JavaScript untuk melihat perbandingan interaktif atau unduh laporan PDF.</noscript>
+</div>
+<div id="paper"></div>
+</body>
+</html>
